@@ -1,0 +1,22 @@
+* installing to library ‘/home/pablo/R/library’
+* installing *source* package ‘volumr’ ...
+** this is package ‘volumr’ version ‘0.1.0’
+** using staged installation
+** libs
+using C++ compiler: ‘x86_64-linux-gnu-g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0’
+make: No se hace nada para 'all'.
+installing to /home/pablo/R/library/00LOCK-volumr/00new/volumr/libs
+** R
+** data
+*** moving datasets to lazyload DB
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (volumr)

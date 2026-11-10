@@ -1,0 +1,3 @@
+time	memory_gb	load	temperature	disk_gb	jobs
+11:20:33	60.66	1.66	42	8.48	document=0.14
+11:20:36	60.60	1.66	43	8.47	install=0.22
