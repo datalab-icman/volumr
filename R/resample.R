@@ -21,10 +21,12 @@
 #' @details The interpolation is
 #'   \deqn{v(z) = \frac{v_{hi} - v_{lo}}{z_{hi} - z_{lo}}\,(z - z_{lo}) + v_{lo},}
 #'   with \eqn{z_{lo}} and \eqn{z_{hi}} the measured depths that bracket
-#'   \eqn{z}. The bracketing pair comes from a left-side search clamped away
-#'   from the ends, so a target depth that coincides with a measured depth is
-#'   evaluated from the interval below it and returns that measured value to
-#'   within one unit in the last place.
+#'   \eqn{z}, so an interpolated level holds no value where either of the two
+#'   measured levels around it holds none. A target depth that coincides with a
+#'   measured depth, to within \eqn{10^{-9}}, takes that measured level
+#'   unchanged, so a cell keeps its value at a measured depth whatever its
+#'   neighbours hold; at the first level this keeps the cells of a column that
+#'   ends above the second measured depth.
 #'
 #'   The default `dz` is chosen so that measured levels survive. For the case
 #'   study the fifteen measured depths are 0, 12.5, 25, 37.5, 50, 62.5, 75,
@@ -69,6 +71,14 @@ vol_resample <- function(field, dz = NULL, zmax = NULL, check = TRUE) {
     d <- dim(field$values)
     out <- array(NA_real_, c(length(z), d[2], d[3]))
     for (k in seq_along(z)) {
+        # A measured level is copied, not recomputed from an interval, because the
+        # interval formula is NA wherever the other end of the interval is NA.
+        # The tolerance 1e-9 m matches the one of the check above.
+        j <- which(abs(zin - z[k]) < 1e-9)
+        if (length(j)) {
+            out[k, , ] <- field$values[j[1L], , ]
+            next
+        }
         hi <- min(max(findInterval(z[k], zin, left.open = TRUE) + 1L, 2L), length(zin))
         lo <- hi - 1L
         slope <- (field$values[hi, , ] - field$values[lo, , ]) / (zin[hi] - zin[lo])

@@ -1,5 +1,5 @@
 {
- "created": "2026-09-04T12:24:02+00:00",
+ "created": "2026-11-10T12:00:00+00:00",
  "source": "Original_MHWs_ref_1993-2022",
  "label": "MHW cumulative intensity",
  "unit": "°C·days",
@@ -49,7 +49,7 @@
   "hi": 580.6737853486611,
   "codes": 254,
   "nodata": 0,
-  "rms_error": 0.27051437096206454,
+  "rms_error": 0.27050647366571096,
   "max_error": 1.9169481199849088
  },
  "value_range": [
@@ -75,7 +75,7 @@
   {
    "file": "slice_00.png",
    "depth": 0.0,
-   "sha256": "4e2c22b1e803b237fc03244aabcf426b3fbab027deed3c3fb00c0f6ce328eed0"
+   "sha256": "27cc9ba99e071142029757df371a7391b2e260782adef6f04680a85f3324188a"
   },
   {
    "file": "slice_01.png",

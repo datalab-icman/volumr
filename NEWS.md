@@ -19,7 +19,8 @@ First release, by Pablo Almaraz, Manuel Fernandez-Barba and DataLab ICMAN.
   opaque sheet the renderer draws at zero depth.
 * `vol_resample()` puts the depth axis on a uniform grid that starts at the
   shallowest measured depth, choosing by default the coarsest spacing that
-  reproduces every measured depth.
+  reproduces every measured depth. Each measured level is copied unchanged, so a
+  cell keeps its value at a measured depth whatever the levels around it hold.
 * `vol_encode()` carries the field into 8 bits through a square-root or a linear
   transfer, and reports the error that costs against the values it started from.
   Its default takes the square root for a non-negative field and the linear ramp

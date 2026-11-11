@@ -49,3 +49,19 @@ test_that("a single level is returned unchanged and bad arguments are refused", 
     expect_error(vol_resample(g, dz = -1), "positive")
     expect_error(vol_resample(g, zmax = -5), "no shallower")
 })
+
+test_that("a measured level keeps its value where the next level has none", {
+    # Regression: the first level was computed from the interval to the second,
+    # so a column that ends above the second measured depth lost its surface
+    # value, and the next interpolated level must stay empty there.
+    v <- array(NA_real_, c(3L, 1L, 2L))
+    v[, 1, 1] <- c(4, NA, NA)          # a column that ends above 12.5 m
+    v[, 1, 2] <- c(1, 2, 3)
+    f <- vol_field(v, lon = c(0, 1), lat = 0, depth = c(0, 12.5, 37.5))
+    u <- vol_resample(f)
+    expect_equal(u$depth, c(0, 12.5, 25, 37.5))
+    expect_identical(u$values[1, 1, 1], 4)
+    expect_true(all(is.na(u$values[2:4, 1, 1])))
+    expect_identical(u$values[c(1, 2, 4), 1, 2], c(1, 2, 3))
+    expect_equal(u$values[3, 1, 2], 2.5)
+})
