@@ -16,3 +16,5 @@
 ^\.Rhistory$
 ^cran-comments\.md$
 ^CRAN-SUBMISSION$
+^FIX\.md$
+^tools/fragua$

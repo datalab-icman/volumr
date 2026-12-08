@@ -1,7 +1,7 @@
 Package: volumr
 Type: Package
 Title: Interactive Volume Rendering of Gridded Three-Dimensional Fields
-Version: 0.1.0
+Version: 0.1.2
 Authors@R: c(
   person("Pablo", "Almaraz", , "pablo.almaraz@csic.es", role = c("aut", "cre"),
          comment = c(ORCID = "0000-0003-1416-2695")),

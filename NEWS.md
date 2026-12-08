@@ -1,3 +1,21 @@
+# volumr 0.1.2
+
+<br>
+
+## Changed
+
+* The info glyph of the console output is "¡" (U+00A1) in place of "ℹ" (U+2139), as in lucifer and the other packages of the suite; `get_colored_symbol()` is the copy of lucifer. `require_package()` and `require_packages()` keep their checks without an install, which the CRAN audit of 2026-11-10 introduced.
+
+<br>
+
+# volumr 0.1.1
+
+* The manifest writes each double with the fewest significant digits that round back to the same double, a test made in exact integer arithmetic, so its text is the same on every platform. On a platform where R has no long double wider than double, such as macOS on Apple silicon, version 0.1.0 chose the digits with R's own reader: a manifest it wrote there may hold surplus digits, and a value below 1e-5 or above 1e16 may name a neighbouring double. `vol_payload()` writes the manifest again.
+* An exact power of two is written with its shortest text. Version 0.1.0 wrote one digit more at 46 of the 2,098 powers of two, all of them below 1e-5 or above 1e16.
+* The manifest writer refuses a missing integer, as it refuses a missing double, since JSON has no token for it.
+
+<br>
+
 # volumr 0.1.0
 
 First release, by Pablo Almaraz, Manuel Fernandez-Barba and DataLab ICMAN.
@@ -22,7 +40,7 @@ First release, by Pablo Almaraz, Manuel Fernandez-Barba and DataLab ICMAN.
   reproduces every measured depth. Each measured level is copied unchanged, so a
   cell keeps its value at a measured depth whatever the levels around it hold.
 * `vol_encode()` carries the field into 8 bits through a square-root or a linear
-  transfer, and reports the error that costs against the values it started from.
+  transfer, and reports the error that costs against the values from which it started.
   Its default takes the square root for a non-negative field and the linear ramp
   for any other.
 * `vol_payload()` writes the browser payload: one image per level, the opaque

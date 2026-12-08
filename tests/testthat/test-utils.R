@@ -1,6 +1,7 @@
 test_that("the console glyphs are the ones of the lab mapping", {
-    # Regression: the information glyph was an inverted exclamation mark.
-    expect_identical(unname(get_colored_symbol("info", color = FALSE)), "\u2139")
+    # The information glyph is U+00A1, as in lucifer and the rest of the suite
+    # (decided 2026-12-07; U+2139 from 2026-11-10 to 2026-12-07).
+    expect_identical(unname(get_colored_symbol("info", color = FALSE)), "\u00A1")
     expect_identical(unname(get_colored_symbol("success", color = FALSE)), "\u2714")
 })
 

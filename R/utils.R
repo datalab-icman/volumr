@@ -4,15 +4,37 @@
 
 #' @noRd
 get_colored_symbol <- function(type = c("success", "info", "warning", "error",
-                                        "settings", "time", "block"),
-                               color = TRUE) {
+                                         "settings", "time", "block"),
+                                color = TRUE) {
     type <- match.arg(type)
-    sym <- c(success = "\u2714", info = "\u2139", warning = "\u26A0", error = "\u2718",
-             settings = "\u2699", time = "\u23F1", block = "\u26D4")
-    col <- c(success = "\033[32m", info = "\033[36m", warning = "\033[33m",
-             error = "\033[31m", settings = "\033[35m", time = "\033[34m",
-             block = "\033[31m")
-    if (color && interactive()) paste0(col[type], sym[type], "\033[0m") else sym[type]
+
+    symbols <- list(
+        success  = "\u2714",
+        info     = "\u00A1",
+        warning  = "\u26A0",
+        error    = "\u2718",
+        settings = "\u2699",
+        time     = "\u23F1",
+        block    = "\u26D4"
+    )
+
+    colors <- list(
+        success  = "\033[32m",
+        info     = "\033[36m",
+        warning  = "\033[33m",
+        error    = "\033[31m",
+        settings = "\033[35m",
+        time     = "\033[34m",
+        block    = "\033[31m"
+    )
+
+    reset <- "\033[0m"
+
+    if (color && interactive()) {
+        paste0(colors[[type]], symbols[[type]], reset)
+    } else {
+        symbols[[type]]
+    }
 }
 
 # A suggested package is checked for and never installed or attached: the

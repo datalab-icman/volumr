@@ -347,7 +347,7 @@ tab_about <- function() {
             shinydashboard::box(
                 title = "The package", width = 5, status = "info",
                 solidHeader = TRUE,
-                shiny::div(class = "theory-content", shiny::HTML(
+                shiny::div(class = "theory-content", shiny::HTML(paste0(
                   "<p><b>volumr</b>, by Pablo Almaraz
                    (<a href='https://orcid.org/0000-0003-1416-2695'>ORCID
                    0000-0003-1416-2695</a>), Manuel Fernandez-Barba
@@ -358,6 +358,7 @@ tab_about <- function() {
                    <p>Cite the package as:</p>
                    <p><code>Almaraz, P., Fernandez-Barba, M., &amp; DataLab ICMAN
                    (2026). volumr: interactive volume rendering of gridded
-                   three-dimensional fields. R package version 0.1.0.</code></p>")),
+                   three-dimensional fields. R package version ",
+                  as.character(utils::packageVersion("volumr")), ".</code></p>"))),
                 shiny::verbatimTextOutput("about_session"))))
 }

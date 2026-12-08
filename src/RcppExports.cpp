@@ -34,10 +34,22 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// shortest_e_text
+std::string shortest_e_text(double x);
+RcppExport SEXP _volumr_shortest_e_text(SEXP xSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< double >::type x(xSEXP);
+    rcpp_result_gen = Rcpp::wrap(shortest_e_text(x));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_volumr_deflate_zlib", (DL_FUNC) &_volumr_deflate_zlib, 4},
     {"_volumr_zlib_runtime_version", (DL_FUNC) &_volumr_zlib_runtime_version, 0},
+    {"_volumr_shortest_e_text", (DL_FUNC) &_volumr_shortest_e_text, 1},
     {NULL, NULL, 0}
 };
 

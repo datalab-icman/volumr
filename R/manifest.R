@@ -6,31 +6,38 @@
 # and three things about them are load bearing. A whole-valued double keeps its
 # trailing ".0" and an integer does not have one, so the R type of every field
 # matters. A double is written with the fewest digits that read back as the same
-# number. The indented form puts one space per level and a space after the
-# colon, and the compact form has no spaces at all. jsonlite writes valid JSON
-# and not this JSON, which is why the writer is here.
+# number when rounded to the nearest double, a test made in exact integer
+# arithmetic (src/json_number.cpp), so the text is the same on every platform.
+# The indented form puts one space per level and a space after the colon, and
+# the compact form has no spaces at all. jsonlite writes valid JSON and not this
+# JSON, which is why the writer is here.
 
 #' @noRd
 json_number <- function(x) {
-    if (is.integer(x)) return(as.character(x))
+    if (is.integer(x) && !is.na(x)) return(as.character(x))
     if (!is.finite(x)) stop("JSON has no representation for ", x, call. = FALSE)
     if (x == 0) return(if (1 / x < 0) "-0.0" else "0.0")
-    d <- 0L
-    repeat {
-        s <- sprintf(paste0("%.", d, "e"), x)
-        if (as.numeric(s) == x || d >= 17L) break
-        d <- d + 1L
-    }
+    # s is the shortest %e text, such as "-9.5367431640625e-07"; the digits of
+    # its mantissa and its exponent give either form without rounding again
+    s <- shortest_e_text(x)
+    sign <- if (x < 0) "-" else ""
     e <- as.integer(sub(".*e", "", s))
+    m <- sub("e.*", "", sub("^-", "", s))
+    if (grepl(".", m, fixed = TRUE)) m <- sub("\\.$", "", sub("0+$", "", m))
     if (e > -5L && e < 16L) {
-        out <- sprintf(paste0("%.", max(0L, d - e), "f"), x)
-        if (grepl(".", out, fixed = TRUE)) {
-            out <- sub("0+$", "", out)
-            if (grepl("\\.$", out)) out <- paste0(out, "0")
-        } else out <- paste0(out, ".0")
-        out
+        dg <- sub(".", "", m, fixed = TRUE)
+        if (e >= 0L) {
+            dg <- paste0(dg, strrep("0", max(0L, e + 1L - nchar(dg))))
+            int <- substr(dg, 1L, e + 1L)
+            frac <- substring(dg, e + 2L)
+        } else {
+            int <- "0"
+            frac <- paste0(strrep("0", -e - 1L), dg)
+        }
+        frac <- sub("0+$", "", frac)
+        paste0(sign, int, ".", if (nzchar(frac)) frac else "0")
     } else {
-        sprintf("%se%s%02d", sub("e.*", "", s), if (e < 0L) "-" else "+", abs(e))
+        sprintf("%s%se%s%02d", sign, m, if (e < 0L) "-" else "+", abs(e))
     }
 }
 

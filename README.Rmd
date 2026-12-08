@@ -9,6 +9,7 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.path = "man/figures/"
                       out.width = "100%")
 n_exported <- length(getNamespaceExports("volumr"))
 n_methods <- sum(grepl("^(print|summary|plot)\\.", ls(asNamespace("volumr"))))
+pkg_version <- as.character(utils::packageVersion("volumr"))
 ```
 
 # volumr
@@ -107,7 +108,7 @@ vol_standalone(vol_example_payload(), path = "med.html")
 
 Pablo Almaraz ([ORCID 0000-0003-1416-2695](https://orcid.org/0000-0003-1416-2695)), Manuel Fernandez-Barba ([ORCID 0000-0001-8953-2481](https://orcid.org/0000-0001-8953-2481)) and [DataLab ICMAN](https://datalab-icman.github.io/), at the Instituto de Ciencias Marinas de Andalucia, CSIC.
 
-Cite the package as `Almaraz, P., Fernandez-Barba, M., & DataLab ICMAN (2026). volumr: interactive volume rendering of gridded three-dimensional fields. R package version 0.1.0.`, or run `citation("volumr")`.
+Cite the package as `Almaraz, P., Fernandez-Barba, M., & DataLab ICMAN (2026). volumr: interactive volume rendering of gridded three-dimensional fields. R package version `r pkg_version`.`, or run `citation("volumr")`.
 
 <br>
 

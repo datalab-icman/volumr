@@ -20,3 +20,15 @@ zlib_runtime_version <- function() {
     .Call(`_volumr_zlib_runtime_version`)
 }
 
+#' Shortest decimal text of a double, in exponent form
+#'
+#' @param x A finite, non-zero double.
+#' @return The text of x with the fewest significant digits that rounds back to
+#'   x, as a mantissa with one digit before the point and no trailing zero,
+#'   then "e", a sign and at least two exponent digits, such as
+#'   "-9.5367431640625e-07" or "1e+16".
+#' @noRd
+shortest_e_text <- function(x) {
+    .Call(`_volumr_shortest_e_text`, x)
+}
+

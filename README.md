@@ -50,10 +50,10 @@ that costs.
 library(volumr)
 e <- vol_encode(vol_resample(med_mhw))
 e
-#> ℹ Transfer into 8 bits: sqrt
+#> ¡ Transfer into 8 bits: sqrt
 #> Range = 4.209 to 580.7 over 254 codes, 0 reserved for no data
 #> Error = 0.271 rms, 1.657 at worst °C·days
-#> Cells = 294510 carrying a value of 904113
+#> Cells = 294637 carrying a value of 904113
 ```
 
 <br>
@@ -134,7 +134,7 @@ Fernandez-Barba ([ORCID
 Ciencias Marinas de Andalucia, CSIC.
 
 Cite the package as
-`Almaraz, P., Fernandez-Barba, M., & DataLab ICMAN (2026). volumr: interactive volume rendering of gridded three-dimensional fields. R package version 0.1.0.`,
+`Almaraz, P., Fernandez-Barba, M., & DataLab ICMAN (2026). volumr: interactive volume rendering of gridded three-dimensional fields. R package version 0.1.2.`,
 or run `citation("volumr")`.
 
 <br>
